@@ -21,11 +21,21 @@ Coursework: Introduction to Deep Learning, Introduction to Artificial Intelligen
 
 # Technical/Work Experience
 
+## Amazon - Prime Air
+### Software Development Engineer Intern
+September 2026 - December 2026
+Seattle, WA
+- Working on the autonomous drone delivery system.
+
 ## Lockheed Martin - Space
 ### AI/ML Engineer Intern
 May 2026 - August 2026
 King of Prussia, PA
-- National Security Space (NSS) team
+- In the Remote Sensing division in National Security Space (NSS)
+- Engineered dual-channel Python pipeline converting complex-valued NITF Synthetic Aperture Radar (SAR) data into amplitude and phase inputs for a transformer-based model to detect aircraft
+- Developed a GPU-accelerated sarpy density remap kernel, achieving a 1.8x speedup over the CPU-based baseline
+- Benchmarked 4 object detection models (RF-DETR, DINO, RTMDet, EdgeCrafter) on the xView satellite imagery dataset, identifying RF-DETR as the top performer by mAP
+- Deployed RF-DETR with NVIDIA Triton Inference Server on AWS EC2, reducing end-to-end inference latency by 40% under concurrent workloads for production-grade inference. 
 
 ## Princeton University
 ### AI Researcher

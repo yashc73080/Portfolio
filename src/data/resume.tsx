@@ -68,6 +68,25 @@ export const DATA = {
 
   work: [
     {
+      company: "Amazon - Prime Air",
+      href: "https://www.aboutamazon.com/",
+      badges: [],
+      location: "Seattle, WA",
+      title: "Software Development Engineer Intern",
+      logoUrl: "/amazon.jpg",
+      start: "September 2026",
+      end: "December 2026",
+      description:
+        "Working on the autonomous drone delivery system.",
+      links: [
+        {
+          type: "Amazon",
+          href: "https://www.aboutamazon.com/",
+          icon: <Icons.globe className="size-3" />,
+        },
+      ],
+    },
+    {
       company: "Lockheed Martin - Space",
       href: "https://www.lockheedmartin.com",
       badges: [],
@@ -77,7 +96,7 @@ export const DATA = {
       start: "May 2026",
       end: "August 2026",
       description:
-        "National Security Space (NSS) team",
+        "In the Remote Sensing division in National Security Space (NSS). Engineered dual-channel Python pipeline converting complex-valued NITF Synthetic Aperture Radar (SAR) data into amplitude and phase inputs for a transformer-based model to detect aircraft. Developed a GPU-accelerated sarpy density remap kernel, achieving a 1.8x speedup over the CPU-based baseline. Benchmarked 4 object detection models (RF-DETR, DINO, RTMDet, EdgeCrafter) on the xView satellite imagery dataset, identifying RF-DETR as the top performer by mAP. Deployed RF-DETR with NVIDIA Triton Inference Server on AWS EC2, reducing end-to-end inference latency by 40% under concurrent workloads for production-grade inference.",
       links: [
         {
           type: "Lockheed Martin",
