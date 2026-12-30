@@ -2,152 +2,141 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+ * The palette is a street map: a day map in light mode, a night map in dark
+ * mode. Land, water, park, road and highway color the maps. Route blue is the
+ * only interactive color, and sign yellow is reserved for awards.
+ */
 @layer base {
-    :root {
-      --background: 0 0% 100%;
-      --foreground: 210 11.1% 3.53%;
+  :root {
+    --background: 90 25% 98%;
+    --foreground: 219 46% 16%;
+    --card: 0 0% 100%;
+    --card-foreground: 219 46% 16%;
+    --muted: 96 20% 93%;
+    --muted-foreground: 217 17% 36%;
+    --border: 100 14% 86%;
+    --primary: 226 77% 50%;
+    --primary-foreground: 0 0% 100%;
+    --ring: 226 77% 50%;
+    --sign: 44 100% 68%;
+    --sign-foreground: 219 46% 16%;
+    --shadow-float:
+      0 1px 2px hsl(219 46% 16% / 0.18), 0 6px 20px -4px hsl(219 46% 16% / 0.22);
 
-      --card: 0 0% 100%;
-      --card-foreground: 210 11.1% 3.53%;
-
-      --popover: 0 0% 100%;
-      --popover-foreground: 210 11.1% 3.53%;
-
-      --primary: 0 0% 9%;
-      --primary-foreground: 0 0% 98%;
-
-      --secondary: 0 0% 96.1%;
-      --secondary-foreground: 0 0% 9%;
-
-      --muted: 0 0% 96.1%;
-      --muted-foreground: 0 0% 45.1%;
-
-      --accent: 0 0% 96.1%;
-    --accent-foreground: 0 0% 9%;
-
-      --destructive: 0 84.2% 60.2%;
-      --destructive-foreground: 0 0% 98%;
-
-      --border: 0 0% 89.8%;
-      --input: 0 0% 89.8%;
-      --ring: 0 0% 3.9%;
-
-      --radius: 0.5rem;
-    }
-
-    .dark {
-      --background: 210 11.1% 3.53%;
-      --foreground: 0 0% 98%;
-
-      --card: 210 11.1% 3.53%;
-      --card-foreground: 0 0% 98%;
-
-      --popover: 210 11.1% 3.53%;
-      --popover-foreground: 0 0% 98%;
-
-      --primary: 0 0% 98%;
-      --primary-foreground: 0 0% 9%;
-
-      --secondary: 0 0% 14.9%;
-      --secondary-foreground: 0 0% 98%;
-
-      --muted: 0 0% 14.9%;
-      --muted-foreground: 0 0% 63.9%;
-
-      --accent: 0 0% 14.9%;
-      --accent-foreground: 0 0% 98%;
-
-      --destructive: 0 62.8% 30.6%;
-      --destructive-foreground: 0 0% 98%;
-
-      --border: 0 0% 14.9%;
-      --input: 0 0% 14.9%;
-      --ring: 0 0% 83.1%;
-    }
+    --land: 87 26% 92%;
+    --building: 85 18% 87%;
+    --road: 0 0% 100%;
+    --highway: 45 100% 72%;
+    --highway-edge: 41 78% 56%;
+    --water: 199 58% 84%;
+    --water-label: 200 45% 36%;
+    --park: 98 42% 82%;
+    --tree: 105 32% 68%;
+    --park-label: 122 32% 28%;
   }
 
-  @layer base {
-    * {
-      @apply border-border;
-    }
-    body {
-      @apply bg-background text-foreground;
-    }
+  .dark {
+    --background: 218 37% 12%;
+    --foreground: 217 42% 94%;
+    --card: 217 32% 16%;
+    --card-foreground: 217 42% 94%;
+    --muted: 216 30% 20%;
+    --muted-foreground: 215 23% 73%;
+    --border: 217 27% 25%;
+    --primary: 224 100% 78%;
+    --primary-foreground: 219 46% 10%;
+    --ring: 224 100% 78%;
+    --sign: 43 87% 66%;
+    --sign-foreground: 219 46% 12%;
+    --shadow-float: 0 0 0 1px hsl(217 27% 29%), 0 8px 28px hsl(220 50% 5% / 0.55);
+
+    --land: 217 31% 17%;
+    --building: 217 28% 21%;
+    --road: 216 25% 28%;
+    --highway: 37 38% 42%;
+    --highway-edge: 37 38% 30%;
+    --water: 217 48% 9%;
+    --water-label: 210 38% 60%;
+    --park: 170 32% 18%;
+    --tree: 168 28% 25%;
+    --park-label: 150 28% 62%;
   }
 
-  h3 code {
-    @apply !text-lg md:!text-xl;
-  }
-  
-  pre {
-    @apply !px-0 rounded-lg overflow-x-auto py-4
-  }
-   
-  pre [data-line] {
-    @apply px-4
+  * {
+    @apply border-border;
   }
 
-  code {
-    @apply text-sm md:text-base !leading-loose;
-  }
-  
-  pre > code {
-    counter-reset: line;
-  }
-  
-  code[data-theme*=" "],
-  code[data-theme*=" "] span {
-    color: var(--shiki-light);
-    background-color: var(--shiki-light-bg);
-  }
-   
-  @media (prefers-color-scheme: dark) {
-    code[data-theme*=" "],
-    code[data-theme*=" "] span {
-      color: var(--shiki-dark);
-      background-color: var(--shiki-dark-bg);
-    }
+  html {
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
   }
 
-  @keyframes fadeInOut {
-    0%, 100% { opacity: 0; }
-    10%, 90% { opacity: 1; }
+  body {
+    @apply bg-background text-foreground;
   }
-  
-  .animate-fade-in-out {
-    animation: fadeInOut 5s ease-in-out;
-  }  
-  
-  code[data-line-numbers] {
-    counter-reset: line;
+
+  :focus-visible {
+    @apply outline outline-[3px] outline-offset-2 outline-ring;
   }
-  
-  code[data-line-numbers] > [data-line]::before {
-    counter-increment: line;
-    content: counter(line);
-    @apply inline-block w-4 mr-4 text-right text-gray-500;
+
+  ::selection {
+    background: hsl(var(--sign));
+    color: hsl(var(--sign-foreground));
   }
- 
-  code {
-    counter-reset: line;
+
+  summary::-webkit-details-marker {
+    display: none;
   }
- 
-  code > [data-line]::before {
-  counter-increment: line;
-  content: counter(line);
- 
-  /* Other styling */
-  display: inline-block;
-  width: 1rem;
-  margin-right: 2rem;
-  text-align: right;
-  color: gray;
 }
- 
-code[data-line-numbers-max-digits="2"] > [data-line]::before {
-  width: 2rem;
+
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-[1180px] px-5 sm:px-8;
+  }
+
+  .text-link {
+    @apply font-semibold text-primary underline decoration-primary/40 decoration-2 underline-offset-4 hover:decoration-primary;
+  }
+
+  /* Place names sit straight on the map, so they carry their own halo. */
+  .map-label {
+    paint-order: stroke fill;
+    -webkit-text-stroke: 4px hsl(var(--land));
+  }
 }
- 
-code[data-line-numbers-max-digits="3"] > [data-line]::before {
-  width: 3rem;
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .chat-panel {
+    animation: chat-in 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .typing-dot {
+    animation: typing 1s ease-in-out infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes chat-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes typing {
+  50% {
+    opacity: 0.25;
+  }
 }
