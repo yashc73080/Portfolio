@@ -3,9 +3,8 @@
 @tailwind utilities;
 
 /*
- * The palette is a street map: a day map in light mode, a night map in dark
- * mode. Land, water, park, road and highway color the maps. Route blue is the
- * only interactive color, and sign yellow is reserved for awards.
+ * Navy ink on near-white, or the reverse in dark mode. Blue is the only
+ * interactive color, and yellow is reserved for awards.
  */
 @layer base {
   :root {
@@ -13,9 +12,9 @@
     --foreground: 219 46% 16%;
     --card: 0 0% 100%;
     --card-foreground: 219 46% 16%;
-    --muted: 96 20% 93%;
+    --muted: 218 24% 94%;
     --muted-foreground: 217 17% 36%;
-    --border: 100 14% 86%;
+    --border: 218 16% 87%;
     --primary: 226 77% 50%;
     --primary-foreground: 0 0% 100%;
     --ring: 226 77% 50%;
@@ -23,17 +22,6 @@
     --sign-foreground: 219 46% 16%;
     --shadow-float:
       0 1px 2px hsl(219 46% 16% / 0.18), 0 6px 20px -4px hsl(219 46% 16% / 0.22);
-
-    --land: 87 26% 92%;
-    --building: 85 18% 87%;
-    --road: 0 0% 100%;
-    --highway: 45 100% 72%;
-    --highway-edge: 41 78% 56%;
-    --water: 199 58% 84%;
-    --water-label: 200 45% 36%;
-    --park: 98 42% 82%;
-    --tree: 105 32% 68%;
-    --park-label: 122 32% 28%;
   }
 
   .dark {
@@ -50,17 +38,6 @@
     --sign: 43 87% 66%;
     --sign-foreground: 219 46% 12%;
     --shadow-float: 0 0 0 1px hsl(217 27% 29%), 0 8px 28px hsl(220 50% 5% / 0.55);
-
-    --land: 217 31% 17%;
-    --building: 217 28% 21%;
-    --road: 216 25% 28%;
-    --highway: 37 38% 42%;
-    --highway-edge: 37 38% 30%;
-    --water: 217 48% 9%;
-    --water-label: 210 38% 60%;
-    --park: 170 32% 18%;
-    --tree: 168 28% 25%;
-    --park-label: 150 28% 62%;
   }
 
   * {
@@ -99,10 +76,37 @@
     @apply font-semibold text-primary underline decoration-primary/40 decoration-2 underline-offset-4 hover:decoration-primary;
   }
 
-  /* Place names sit straight on the map, so they carry their own halo. */
-  .map-label {
-    paint-order: stroke fill;
-    -webkit-text-stroke: 4px hsl(var(--land));
+  .intro-link {
+    @apply relative font-extrabold underline decoration-primary/35 decoration-[0.07em] underline-offset-[0.16em] transition-colors;
+  }
+
+  .intro-role {
+    display: none;
+  }
+
+  /* Pointing at one employer quiets the rest of the introduction. */
+  @media (hover: hover) and (min-width: 1024px) {
+    .intro {
+      @apply transition-colors;
+    }
+
+    .intro:has(.intro-link:hover),
+    .intro:has(.intro-link:hover) .intro-link:not(:hover) {
+      @apply text-foreground/30 decoration-transparent;
+    }
+
+    .intro:has(.intro-link:hover) .intro-link:not(:hover) img {
+      opacity: 0.35;
+    }
+
+    .intro-link:hover {
+      @apply text-primary decoration-primary;
+    }
+
+    .intro-link:hover .intro-role,
+    .intro-link:focus-visible .intro-role {
+      display: block;
+    }
   }
 }
 

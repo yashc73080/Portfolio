@@ -26,16 +26,6 @@ const config = {
           foreground: color("primary-foreground"),
         },
         sign: { DEFAULT: color("sign"), foreground: color("sign-foreground") },
-        land: color("land"),
-        building: color("building"),
-        road: color("road"),
-        highway: { DEFAULT: color("highway"), edge: color("highway-edge") },
-        water: { DEFAULT: color("water"), label: color("water-label") },
-        park: {
-          DEFAULT: color("park"),
-          tree: color("tree"),
-          label: color("park-label"),
-        },
       },
       boxShadow: {
         float: "var(--shadow-float)",

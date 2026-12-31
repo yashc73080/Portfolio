@@ -7,6 +7,33 @@ export const DATA = {
   url: "https://yashchennawar.onrender.com",
   location: "New York Metropolitan Area",
   locationLink: "https://www.google.com/maps/place/New+York+Metropolitan+Area/@40.9182659,-74.4475895,7z/data=!4m6!3m5!1s0x89c286d6e07696fb:0xca34053f4678c888!8m2!3d40.7127761!4d-74.0059544!16s%2Fg%2F11cn6k49x1?entry=ttu&g_ep=EgoyMDI0MTIxMS4wIKXMDSoASAFQAw%3D%3D",
+  // The sentences at the top of the page. `company` must match an entry in `work`.
+  intro: [
+    [
+      {
+        text: "I've worked on delivery drones at",
+        company: "Amazon - Prime Air",
+        shortName: "Amazon",
+      },
+      {
+        text: "and satellite imagery at",
+        company: "Lockheed Martin - Space",
+        shortName: "Lockheed Martin",
+      },
+    ],
+    [
+      {
+        text: "Now I'm researching spacecraft coordination at",
+        company: "Princeton University",
+        shortName: "Princeton",
+      },
+      {
+        text: "and brain-inspired neural networks at",
+        company: "Rutgers University - CABM",
+        shortName: "Rutgers",
+      },
+    ],
+  ],
   description:
     "AI enthusiast and builder. Passionate about coding, solving problems, and creating impactful projects.",
   summary:

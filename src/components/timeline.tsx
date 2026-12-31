@@ -20,7 +20,7 @@ export interface TimelineEntry {
 
 const OPEN_AT_FIRST = 3;
 
-/** Jobs or clubs as stops along the route line that starts on the hero map. */
+/** Jobs or clubs as stops along one line, newest first. */
 export function Timeline({
   entries,
   idPrefix,
@@ -38,7 +38,7 @@ export function Timeline({
       return isOpen ? [...current, id] : current.filter((other) => other !== id);
     });
 
-  // Map pins link here, so arriving at an entry opens it.
+  // The introduction links here, so arriving at an entry opens it.
   useEffect(() => {
     const openTarget = () => {
       const id = window.location.hash.slice(1);
@@ -140,7 +140,7 @@ export function DateRange({ start, end }: { start: string; end: string }) {
   );
 }
 
-/** The "you are here" dot from map apps, for things still going on. */
+/** Marks things still going on, like the "you are here" dot in a map app. */
 export function HereDot({ className }: { className?: string }) {
   return (
     <span

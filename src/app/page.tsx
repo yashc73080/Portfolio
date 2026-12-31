@@ -1,11 +1,7 @@
-import { FileText, GraduationCap, MapPin } from "lucide-react";
-import Image from "next/image";
-
-import { HeroMap } from "@/components/hero-map";
-import { MapBackdrop } from "@/components/map-backdrop";
+import { Hero } from "@/components/hero";
 import { LinkPill, Logo, Section, SectionHeading } from "@/components/primitives";
 import { SkillsAndProjects } from "@/components/skills-and-projects";
-import { DateRange, HereDot, Timeline } from "@/components/timeline";
+import { DateRange, Timeline } from "@/components/timeline";
 import { buttonVariants } from "@/components/ui/button";
 import { DATA } from "@/data/resume";
 import { cn, slugify } from "@/lib/utils";
@@ -15,11 +11,18 @@ const external = { target: "_blank", rel: "noopener noreferrer" };
 export default function Page() {
   return (
     <main id="main">
-      <HeroMap>
-        <Intro />
-      </HeroMap>
+      <Hero />
 
-      <Section id="about" title="About">
+      <Section
+        id="about"
+        title="About"
+        lede={
+          <>
+            {DATA.description}
+            <span className="mt-3 block">{DATA.focus.join(", ")}</span>
+          </>
+        }
+      >
         <p className="max-w-[62ch] text-pretty text-xl leading-relaxed sm:text-[1.375rem]">
           {DATA.summary}
         </p>
@@ -68,98 +71,6 @@ export default function Page() {
 
       <Contact />
     </main>
-  );
-}
-
-/** The card over the map, laid out like a place listing in a map app. */
-function Intro() {
-  const { GitHub, LinkedIn, Email } = DATA.contact.social;
-  const now = DATA.work.filter((job) => job.end === "Present");
-  const actions = [
-    { label: "Resume", href: DATA.resumeUrl, icon: FileText },
-    { label: "GitHub", href: GitHub.url, icon: GitHub.icon },
-    { label: "LinkedIn", href: LinkedIn.url, icon: LinkedIn.icon },
-    { label: "Email", href: Email.url, icon: Email.icon },
-  ];
-
-  return (
-    <>
-      <div className="flex items-start justify-between gap-4">
-        <h1 className="text-[2.625rem] font-black leading-[1.02] tracking-[-0.03em] sm:text-5xl">
-          Hi, I&apos;m{" "}
-          <span className="whitespace-nowrap">
-            {DATA.name.split(" ")[0]} <span aria-hidden="true">👋</span>
-          </span>
-        </h1>
-        <Image
-          src={DATA.avatarUrl}
-          alt={DATA.name}
-          width={512}
-          height={512}
-          priority
-          className="size-24 shrink-0 rounded-full ring-1 ring-foreground/10 sm:size-28"
-        />
-      </div>
-      <p className="mt-3 text-lg leading-normal">{DATA.description}</p>
-      <p className="mt-2 text-balance text-muted-foreground">{DATA.focus.join(", ")}</p>
-
-      <ul className="mt-6 grid grid-cols-4">
-        {actions.map(({ label, href, icon: Icon }, i) => (
-          <li key={label}>
-            <a
-              href={href}
-              {...(href.startsWith("mailto:") ? {} : external)}
-              className="group flex flex-col items-center gap-2 rounded-xl text-[0.9375rem] font-semibold"
-            >
-              <span
-                className={cn(
-                  "grid size-12 place-items-center rounded-full transition-colors",
-                  i === 0
-                    ? "bg-primary text-primary-foreground group-hover:bg-primary/85"
-                    : "bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground",
-                )}
-              >
-                <Icon className="size-5" />
-              </span>
-              {label}
-            </a>
-          </li>
-        ))}
-      </ul>
-
-      <ul className="mt-6 space-y-3 border-t pt-5 leading-snug">
-        {now.map((job) => (
-          <IntroRow key={job.company} icon={<HereDot />}>
-            {job.title} at{" "}
-            <a href={`#work-${slugify(job.company)}`} className="text-link">
-              {job.company.replace(" - ", " ")}
-            </a>
-          </IntroRow>
-        ))}
-        {DATA.education.map((education) => (
-          <IntroRow
-            key={education.school}
-            icon={<GraduationCap className="size-5 text-primary" />}
-          >
-            {education.degree}
-          </IntroRow>
-        ))}
-        <IntroRow icon={<MapPin className="size-5 text-primary" />}>
-          <a href={DATA.locationLink} {...external} className="hover:text-primary">
-            {DATA.location}
-          </a>
-        </IntroRow>
-      </ul>
-    </>
-  );
-}
-
-function IntroRow({ icon, children }: { icon: React.ReactNode; children: React.ReactNode }) {
-  return (
-    <li className="grid grid-cols-[1.5rem_1fr] gap-3">
-      <span className="flex h-[1.375em] items-center justify-center">{icon}</span>
-      <span>{children}</span>
-    </li>
   );
 }
 
@@ -325,13 +236,12 @@ function Contact() {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="relative mt-24 overflow-hidden bg-land lg:mt-32"
+      className="mt-24 border-t bg-card lg:mt-32"
     >
-      <MapBackdrop viewBox="560 90 1040 420" labels={false} />
-      <div className="shell relative py-16 sm:py-24">
-        <div className="max-w-xl rounded-3xl bg-card p-7 shadow-float sm:p-9">
-          <SectionHeading id="contact-heading">Get in touch</SectionHeading>
-          <p className="mt-3 text-lg">
+      <div className="shell grid gap-x-16 gap-y-7 py-16 sm:py-24 lg:grid-cols-[250px_minmax(0,1fr)]">
+        <SectionHeading id="contact-heading">Get in touch</SectionHeading>
+        <div>
+          <p className="max-w-[46ch] text-xl leading-relaxed sm:text-[1.375rem]">
             Please feel free to reach out to me via{" "}
             <a href={LinkedIn.url} {...external} className="text-link">
               LinkedIn
@@ -342,7 +252,7 @@ function Contact() {
             </a>{" "}
             if you have any questions or just want to chat.
           </p>
-          <div className="mt-6 flex flex-wrap gap-3">
+          <div className="mt-7 flex flex-wrap gap-3">
             <a href={Email.url} className={buttonVariants()}>
               <Email.icon className="size-5" />
               {DATA.contact.email}
